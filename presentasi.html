@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="id" data-theme="light" data-studio-available="false">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Mode Presentasi PID — Pemantapan ASAS Matematika Umum X</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='24' fill='%23ffffff'%3EMTU%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/pid.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+    ></script>
+    <script type="module" src="./src/pid-main.js"></script>
+  </head>
+  <body>
+    <div
+      id="pid-app"
+      class="pid-shell"
+      data-ui="pid-shell"
+      data-stage="question"
+      data-chrome="hidden"
+      data-chrome-pinned="false"
+    >
+      <div class="pid-corner-hud" data-ref="pid-corner-hud">
+        <button
+          type="button"
+          class="pid-corner-pill"
+          data-action="pid-toggle-chrome"
+          data-ref="pid-corner-menu"
+          aria-expanded="false"
+          title="Tampilkan menu kontrol [M atau ketuk layar]"
+        >
+          #01 / 40 · Menu
+        </button>
+        <div class="pid-corner-dots" data-ref="pid-corner-dots" aria-hidden="true"></div>
+      </div>
+
+      <header class="pid-topbar" data-ref="pid-topbar">
+        <div class="pid-top-left">
+          <button
+            type="button"
+            class="pid-btn pid-num-pill"
+            data-action="open-grid"
+            data-ref="pid-num-pill"
+            title="Buka daftar lompat soal 1–40 [G]"
+          >
+            #01 / 40 · Bab 1 · Pilihan Ganda
+          </button>
+          <span class="pid-topic-chip" data-ref="pid-topic-chip"></span>
+          </div>
+
+        <div class="pid-top-center" data-ref="pid-step-dots" role="status" aria-live="polite"></div>
+
+        <div class="pid-top-right">
+          <button
+            type="button"
+            class="pid-btn pid-btn-sm"
+            data-action="pid-toggle-pin"
+            data-ref="pid-pin-btn"
+            data-state="idle"
+            aria-pressed="false"
+            title="Sematkan / Auto-hide bilah menu [M]"
+          >
+            Sematkan
+          </button>
+          <button
+            type="button"
+            class="pid-btn pid-btn-sm"
+            data-action="pid-toggle-theme"
+            data-ref="pid-theme-btn"
+            aria-pressed="false"
+            title="Ganti tema Terang / Gelap [T]"
+          >
+            Gelap (T)
+          </button>
+          <button
+            type="button"
+            class="pid-btn pid-btn-sm"
+            data-action="pid-fullscreen"
+            data-ref="pid-fullscreen-btn"
+            aria-pressed="false"
+            title="Layar Penuh [F]"
+          >
+            Penuh (F)
+          </button>
+          <button
+            type="button"
+            class="pid-btn pid-btn-sm"
+            data-action="open-help"
+            title="Shortcut Keyboard & Remote [?]"
+          >
+            ?
+          </button>
+          <a class="pid-btn pid-btn-sm" href="./index.html" title="Kembali ke Portal Latihan Siswa">
+            Portal
+          </a>
+        </div>
+      </header>
+
+      <main class="pid-stage-wrap" id="pid-stage-main" data-ref="pid-stage-main" tabindex="-1">
+        <h1 class="sr-only">Mode Presentasi PID — Pemantapan ASAS Matematika Umum Kelas X</h1>
+        <section
+          class="pid-question-stage"
+          data-ref="pid-question-stage"
+          data-state="open"
+          data-density="normal"
+          aria-label="Tahap 1: Tampilan Soal Penuh"
+        >
+          <div class="pid-stimulus-box" data-ref="pid-q-stimulus" data-state="closed">
+            <p class="pid-stimulus-title" data-ref="pid-q-stim-title"></p>
+            <div class="pid-stimulus-text" data-ref="pid-q-stim-text"></div>
+          </div>
+
+          <div class="pid-q-prompt" data-ref="pid-q-prompt"></div>
+
+          <div class="pid-q-options" data-ref="pid-q-options" data-cols="2"></div>
+        </section>
+
+        <section
+          class="pid-steps-stage"
+          data-ref="pid-steps-stage"
+          data-state="closed"
+          aria-label="Tahap 2: Pembahasan Langkah Cepat"
+        >
+          <div class="pid-compact-bar">
+            <div class="pid-compact-left">
+              <span class="pid-trick-pill" data-ref="pid-trick-pill" data-state="closed"></span>
+              <div class="pid-compact-prompt" data-ref="pid-compact-prompt"></div>
+            </div>
+            <button
+              type="button"
+              class="pid-btn pid-btn-sm"
+              data-action="open-peek"
+              title="Intip soal & opsi penuh [S]"
+            >
+              Intip Soal (S)
+            </button>
+          </div>
+
+          <div class="pid-quick-wrap" data-ref="pid-quick-wrap" data-state="open">
+            <div class="pid-quick-summary" data-ref="pid-quick-summary"></div>
+            <div
+              class="pid-steps-canvas"
+              data-ref="pid-steps-canvas"
+              data-layout="single"
+              role="list"
+            ></div>
+            <div
+              class="pid-final-box"
+              data-ui="pid-step"
+              data-ref="pid-final-box"
+              data-slot="bottom"
+              data-state="hidden"
+            >
+              <span class="pid-final-kicker">Jawaban Akhir</span>
+              <div class="pid-final-value" data-ref="pid-final-value"></div>
+              <div class="pid-final-note" data-ref="pid-final-note" data-state="closed"></div>
+            </div>
+          </div>
+
+          <div class="pid-standard-wrap" data-ref="pid-standard-wrap" data-state="closed">
+            <p class="pid-standard-kicker">Pembahasan Lengkap (Standar)</p>
+            <div class="pid-standard-body" data-ref="pid-standard-body"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="pid-dock" data-ref="pid-dock" aria-label="Kontrol Presentasi Auditorium">
+        <div class="pid-dock-group">
+          <button
+            type="button"
+            class="pid-btn pid-dock-btn"
+            data-action="pid-prev"
+            data-ref="pid-btn-prev"
+            title="Mundur 1 langkah / soal [←]"
+          >
+            &lsaquo; Mundur
+          </button>
+          <button
+            type="button"
+            class="pid-btn pid-btn-primary pid-dock-btn pid-dock-primary"
+            data-action="pid-next"
+            data-ref="pid-btn-next"
+            title="Maju 1 langkah / soal [Space / →]"
+          >
+            Pembahasan &rsaquo;
+          </button>
+          <button
+            type="button"
+            class="pid-btn pid-dock-btn"
+            data-action="pid-reveal-all"
+            data-ref="pid-btn-reveal"
+            title="Buka atau sembunyikan semua langkah [A]"
+          >
+            Buka Semua (A)
+          </button>
+        </div>
+
+        <div class="pid-dock-group">
+          <button
+            type="button"
+            class="pid-btn pid-dock-btn"
+            data-action="pid-toggle-view"
+            data-ref="pid-btn-view"
+            title="Tukar Cara Cepat dan Pembahasan Standar [V]"
+          >
+            Mode: Cara Cepat (V)
+          </button>
+          <button
+            type="button"
+            class="pid-btn pid-dock-btn"
+            data-action="pid-reset"
+            title="Reset ke Soal Penuh [R]"
+          >
+            Reset (R)
+          </button>
+          <div class="pid-scale-group" role="group" aria-label="Atur ukuran huruf layar">
+            <button
+              type="button"
+              class="pid-btn pid-dock-btn"
+              data-action="pid-font-down"
+              data-ref="pid-btn-font-down"
+              title="Perkecil huruf [-]"
+            >
+              <span aria-hidden="true">A&minus;</span>
+              <span class="sr-only">Perkecil huruf</span>
+            </button>
+            <button
+              type="button"
+              class="pid-btn pid-dock-btn pid-scale-readout"
+              data-action="pid-font-reset"
+              data-ref="pid-scale-readout"
+              title="Reset ukuran huruf ke 100% [0]"
+            >
+              100%
+            </button>
+            <button
+              type="button"
+              class="pid-btn pid-dock-btn"
+              data-action="pid-font-up"
+              data-ref="pid-btn-font-up"
+              title="Perbesar huruf [+]"
+            >
+              <span aria-hidden="true">A+</span>
+              <span class="sr-only">Perbesar huruf</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <dialog
+        class="pid-dialog pid-dialog-wide"
+        data-ref="pid-grid-dialog"
+        closedby="any"
+        aria-labelledby="pid-grid-title"
+      >
+        <div class="pid-dialog-head">
+          <h2 id="pid-grid-title" class="pid-dialog-title">Lompat Cepat Soal (1–40)</h2>
+          <form method="dialog">
+            <button type="submit" class="pid-btn pid-btn-sm" value="close" autofocus>Tutup</button>
+          </form>
+        </div>
+        <div class="pid-grid-chapters" data-ref="pid-grid-chapters"></div>
+      </dialog>
+
+      <dialog
+        class="pid-dialog pid-dialog-wide"
+        data-ref="pid-peek-dialog"
+        closedby="any"
+        aria-labelledby="pid-peek-title"
+      >
+        <div class="pid-dialog-head">
+          <h2 id="pid-peek-title" class="pid-dialog-title" data-ref="pid-peek-heading">Intip Soal</h2>
+          <form method="dialog">
+            <button type="submit" class="pid-btn pid-btn-sm" value="close" autofocus>Tutup (S / Esc)</button>
+          </form>
+        </div>
+        <div class="pid-peek-body" data-ref="pid-peek-body"></div>
+      </dialog>
+
+      <dialog
+        class="pid-dialog"
+        data-ref="pid-help-dialog"
+        closedby="any"
+        aria-labelledby="pid-help-title"
+      >
+        <div class="pid-dialog-head">
+          <h2 id="pid-help-title" class="pid-dialog-title">Shortcut Keyboard &amp; Remote Clicker</h2>
+          <form method="dialog">
+            <button type="submit" class="pid-btn pid-btn-sm" value="close" autofocus>Tutup</button>
+          </form>
+        </div>
+        <dl class="pid-shortcut-list">
+          <div class="pid-shortcut-row"><dt>Space / &rarr; / PgDn</dt><dd>Maju 1 langkah (otomatis lanjut ke soal berikutnya)</dd></div>
+          <div class="pid-shortcut-row"><dt>&larr; / Backspace / PgUp</dt><dd>Mundur 1 langkah atau kembali ke Soal Penuh</dd></div>
+          <div class="pid-shortcut-row"><dt>&darr; / &uarr;</dt><dd>Pindah langsung ke soal berikutnya / sebelumnya</dd></div>
+          <div class="pid-shortcut-row"><dt>A</dt><dd>Buka semua langkah sekaligus (atau reset ke soal)</dd></div>
+          <div class="pid-shortcut-row"><dt>V</dt><dd>Tukar Cara Cepat CBT &harr; Pembahasan Standar</dd></div>
+          <div class="pid-shortcut-row"><dt>S</dt><dd>Intip soal &amp; opsi lengkap saat di Tahap Pembahasan</dd></div>
+          <div class="pid-shortcut-row"><dt>G</dt><dd>Buka Grid Lompat Nomor 1–40 per Bab</dd></div>
+          <div class="pid-shortcut-row"><dt>R / T / F</dt><dd>Reset soal / Ganti Tema / Layar Penuh</dd></div>
+          <div class="pid-shortcut-row"><dt>M / Ketuk Layar</dt><dd>Tampilkan atau sembunyikan bilah menu atas &amp; bawah</dd></div>
+          <div class="pid-shortcut-row"><dt>+ / &minus; / 0</dt><dd>Kalibrasi ukuran font Auditorium (80%–140%) &amp; reset ke 100%</dd></div>
+        </dl>
+      </dialog>
+
+      <template data-ref="tpl-pid-choice">
+        <div class="pid-choice-card" data-ui="pid-choice">
+          <span class="pid-choice-key" data-ref="choice-key">A</span>
+          <div class="pid-choice-text" data-ref="choice-text"></div>
+        </div>
+      </template>
+
+      <template data-ref="tpl-pid-mtf-row">
+        <div class="pid-mtf-card" data-ui="pid-mtf-row">
+          <span class="pid-choice-key" data-ref="mtf-num">1</span>
+          <div class="pid-choice-text" data-ref="mtf-text"></div>
+          <span class="pid-mtf-pill">Benar / Salah</span>
+        </div>
+      </template>
+
+      <template data-ref="tpl-pid-step">
+        <div class="pid-step-card" role="listitem" data-ui="pid-step" data-state="hidden">
+          <div class="pid-step-head">
+            <span class="pid-step-num" data-ref="step-num">1</span>
+            <div class="pid-step-label" data-ref="step-label"></div>
+          </div>
+          <div class="pid-step-math" data-ref="step-math"></div>
+        </div>
+      </template>
+
+      <template data-ref="tpl-pid-grid-btn">
+        <button type="button" class="pid-grid-num" data-action="pid-jump" data-index="0" data-state="idle">
+          <span class="pid-grid-val" data-ref="grid-num">1</span>
+          <span class="pid-grid-trick" data-ref="grid-trick" data-state="closed">&#9889;</span>
+        </button>
+      </template>
+    </div>
+  </body>
+</html>
